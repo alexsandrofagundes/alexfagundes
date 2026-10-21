@@ -1,0 +1,11 @@
+.next
+coverage
+node_modules
+package-lock.json
+next-env.d.ts
+AGENTS.md
+test-results
+playwright-report
+blob-report
+# Gravação do Painel: cópia byte a byte do artefato panel-recording do CI do CareFlow.
+src/content/painel/gravacao.json
