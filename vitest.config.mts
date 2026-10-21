@@ -16,9 +16,7 @@ export default defineConfig({
         "src/**/*.test.{ts,tsx}",
         // Depende de next/font, que só existe no build do Next.js.
         "src/app/layout.tsx",
-        // Componente assíncrono com import dinâmico de MDX e rotas de imagem do next/og:
-        // cobertos pelos testes E2E (ver ADR-0001).
-        "src/app/diario/[[]slug]/page.tsx",
+        // Rotas de imagem do next/og são verificadas pelos testes E2E.
         "src/app/**/opengraph-image.tsx",
       ],
       reporter: ["text", "lcov", "cobertura"],

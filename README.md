@@ -1,49 +1,50 @@
-# portfolio-web
+# Portfólio — Alex Sandro Fagundes
 
-[![CI](https://github.com/cleberSan/portfolio-web/actions/workflows/ci.yml/badge.svg)](https://github.com/cleberSan/portfolio-web/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/cleberSan/portfolio-web/actions/workflows/codeql.yml/badge.svg)](https://github.com/cleberSan/portfolio-web/actions/workflows/codeql.yml)
-[![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg)](LICENSE)
+Portfólio profissional de Alex Sandro Fagundes, Analista de Engenharia de Software Pleno, com experiência em C#, .NET, Node.js, TypeScript, APIs REST, BFF e sistemas corporativos.
 
-Portfólio pessoal de Cleber, Engenheiro de Software Full-Stack Sênior, com foco em sistemas críticos, microsserviços distribuídos e frontends modernos.
+O conteúdo reúne uma trajetória profissional iniciada em 1994, com atuação em mercado financeiro e de capitais, saúde e seguros, ERP, recursos humanos e soluções fiscais. A seção de projetos destaca repositórios públicos de estudo e código aberto; sistemas corporativos são apresentados como experiência profissional, sem expor código proprietário.
 
-Construído com Next.js 16, TypeScript e Tailwind CSS. O projeto vitrine é o [CareFlow](https://github.com/cleberSan/careflow), e o site exibe sua evolução num diário de bordo e mostra o Painel de Privacidade e Resiliência, que reproduz uma execução real gravada pelo CI do CareFlow.
+## Seções
 
-## O que tem no site
+| Rota        | Conteúdo                                           |
+| ----------- | -------------------------------------------------- |
+| `/`         | Apresentação, competências e experiências recentes |
+| `/projetos` | Projetos públicos hospedados no GitHub             |
+| `/stack`    | Tecnologias, ferramentas e domínios de negócio     |
+| `/sobre`    | Experiência profissional, formação e certificações |
 
-| Rota                        | Conteúdo                                                    |
-| --------------------------- | ----------------------------------------------------------- |
-| `/`                         | Apresentação, foco, projeto em destaque e posts recentes    |
-| `/projetos/careflow`        | Arquitetura, princípios e roadmap do CareFlow               |
-| `/projetos/careflow/painel` | Painel de Privacidade e Resiliência (gravação real)         |
-| `/diario`                   | Diário de bordo em MDX, um post por fase                    |
-| `/stack`                    | Tecnologias, com links para onde aparecem em código público |
-| `/sobre`                    | Experiência, forma de trabalho e contato                    |
+## Tecnologias do site
 
-## Qualidade
-
-- Páginas estáticas com Cache Components; posts em MDX compilados no build ([ADR-0004](docs/adr/0004-diario-em-mdx-e-404-real.md)).
-- CSP completa sem nonce, HSTS e demais cabeçalhos em todas as rotas ([ADR-0003](docs/adr/0003-csp-sem-nonce.md)).
-- Testes de unidade com Vitest (mínimo de 80% de cobertura no CI) e E2E com Playwright em desktop e mobile, incluindo axe (WCAG 2.2 AA) nos temas claro e escuro.
-- SEO: metadados e Open Graph por página, imagens Open Graph geradas no build, sitemap, robots e dados estruturados (schema.org).
-
-## Publicação
-
-Hospedado na Vercel: merge no `main` publica em produção e cada PR ganha um preview fora dos buscadores ([ADR-0005](docs/adr/0005-hospedagem-na-vercel.md)). O passo a passo está em [CONTRIBUTING.md](CONTRIBUTING.md#deploy).
-
-## Roadmap
-
-- [x] **Fase 0:** padrões do repositório, CI com qualidade e segurança, cabeçalhos de segurança, ADRs
-- [x] **Fase 1:** home, sobre, stack, diário de bordo em MDX, SEO, acessibilidade e testes E2E
-- [x] **Fase 6:** Painel de Privacidade e Resiliência, reproduzindo a gravação do CI do CareFlow
-
-## Decisões
-
-As decisões arquiteturais estão em [docs/adr](docs/adr).
+- Next.js 16, React e TypeScript
+- Tailwind CSS
+- Testes unitários com Vitest e testes E2E com Playwright
+- Acessibilidade validada com axe, metadados Open Graph e dados estruturados
+- Cabeçalhos de segurança, sitemap e robots.txt
 
 ## Rodando localmente
 
-Veja [CONTRIBUTING.md](CONTRIBUTING.md).
+Pré-requisito: Node.js 22.
 
-## Licença
+```bash
+npm ci
+npm run dev
+```
 
-[MIT](LICENSE)
+Validação local:
+
+```bash
+npm run format:check
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
+
+## Publicação
+
+O projeto pode ser publicado na Vercel. Configure `SITE_URL` com a origem HTTPS pública para definir URLs canônicas e sitemap. Em previews e ambientes sem endereço público, o site bloqueia a indexação.
+
+## Contato
+
+- [LinkedIn](https://www.linkedin.com/in/alexsandrofagundes/)
+- [GitHub](https://github.com/alexsandrofagundes)

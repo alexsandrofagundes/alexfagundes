@@ -1,6 +1,4 @@
-import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
-import { demoBackend } from "./src/config/demo-backend";
 import { buildSecurityHeaders } from "./src/config/security-headers";
 
 const nextConfig: NextConfig = {
@@ -11,7 +9,6 @@ const nextConfig: NextConfig = {
   async headers() {
     const securityHeaders = buildSecurityHeaders({
       isDevelopment: process.env.NODE_ENV === "development",
-      demoBackend,
     });
     return [{ source: "/:path*", headers: [...securityHeaders] }];
   },
@@ -25,7 +22,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-// Os posts em MDX são importados pelas rotas do diário; não viram páginas pelo sistema de arquivos.
-const withMDX = createMDX();
-
-export default withMDX(nextConfig);
+export default nextConfig;
