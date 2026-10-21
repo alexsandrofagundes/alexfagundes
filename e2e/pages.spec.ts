@@ -11,7 +11,7 @@ for (const path of allPages) {
       // Assert
       expect(response?.status()).toBe(200);
       await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-      await expect(page).toHaveTitle(/Cleber/);
+      await expect(page).toHaveTitle(/Alex/);
     });
 
     for (const colorScheme of ["light", "dark"] as const) {

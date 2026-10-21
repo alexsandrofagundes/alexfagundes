@@ -21,37 +21,22 @@ test("o link de pular conteúdo é o primeiro foco e leva ao conteúdo principal
   await expect(page.locator("main")).toBeFocused();
 });
 
-test("a navegação marca a seção atual, inclusive dentro de um post", async ({ page }) => {
+test("a navegação marca a seção atual", async ({ page }) => {
   // Arrange
-  await page.goto("/diario");
+  await page.goto("/");
   const nav = page.getByRole("navigation", { name: "Principal" });
 
   // Act
-  await page
-    .getByRole("link", { name: /Fase 2/ })
-    .first()
-    .click();
+  await nav.getByRole("link", { name: "Projetos" }).click();
 
   // Assert
-  await expect(page).toHaveURL(/\/diario\/fase-2-agenda-sem-dupla-reserva$/);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Fase 2");
-  await expect(nav.getByRole("link", { name: "Diário" })).toHaveAttribute("aria-current", "page");
+  await expect(page).toHaveURL(/\/projetos$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Projetos");
+  await expect(nav.getByRole("link", { name: "Projetos" })).toHaveAttribute("aria-current", "page");
   await expect(nav.getByRole("link", { name: "Sobre" })).not.toHaveAttribute("aria-current");
 });
 
-test("a home leva ao projeto CareFlow", async ({ page }) => {
-  // Arrange
-  await page.goto("/");
-
-  // Act
-  await page.getByRole("link", { name: "Ver arquitetura e roadmap" }).click();
-
-  // Assert
-  await expect(page).toHaveURL(/\/projetos\/careflow$/);
-  await expect(page.getByRole("note")).toContainText("dados sintéticos");
-});
-
-test("a home leva à trajetória completa no Sobre", async ({ page }) => {
+test("a home leva à trajetória completa", async ({ page }) => {
   // Arrange
   await page.goto("/");
 
@@ -61,18 +46,6 @@ test("a home leva à trajetória completa no Sobre", async ({ page }) => {
   // Assert
   await expect(page).toHaveURL(/\/sobre#experiencia$/);
   await expect(page.getByRole("heading", { level: 2, name: "Experiência" })).toBeInViewport();
-});
-
-test("a página do CareFlow leva à demonstração", async ({ page }) => {
-  // Arrange
-  await page.goto("/projetos/careflow");
-
-  // Act
-  await page.getByRole("link", { name: "Ver demonstração" }).click();
-
-  // Assert
-  await expect(page).toHaveURL(/\/projetos\/careflow\/painel$/);
-  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
 
 test("links externos abrem em nova aba sem window.opener", async ({ page }) => {

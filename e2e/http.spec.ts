@@ -13,6 +13,7 @@ test.describe("cabeçalhos de segurança", () => {
     expect(headers["content-security-policy"]).toContain("default-src 'self'");
     expect(headers["content-security-policy"]).toContain("frame-ancestors 'none'");
     expect(headers["content-security-policy"]).not.toContain("unsafe-eval");
+    expect(headers["content-security-policy"]).toContain("connect-src 'self'");
     expect(headers["strict-transport-security"]).toContain("max-age=63072000");
     expect(headers["x-content-type-options"]).toBe("nosniff");
     expect(headers["x-frame-options"]).toBe("DENY");
@@ -21,17 +22,7 @@ test.describe("cabeçalhos de segurança", () => {
 });
 
 test.describe("páginas inexistentes", () => {
-  // O navegador registra o 404 do próprio documento como erro de console.
   test.use({ allowedBrowserErrors: [/status of 404 \(Not Found\)/] });
-
-  test("um post desconhecido responde 404 já na primeira requisição", async ({ page }) => {
-    // Act
-    const response = await page.goto(`/diario/nao-existe-${Date.now()}`);
-
-    // Assert
-    expect(response?.status()).toBe(404);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Página não encontrada");
-  });
 
   test("uma rota desconhecida responde 404 com a página do site", async ({ page }) => {
     // Act
@@ -41,6 +32,17 @@ test.describe("páginas inexistentes", () => {
     expect(response?.status()).toBe(404);
     await expect(page.getByRole("link", { name: "Ir para a página inicial" })).toBeVisible();
   });
+
+  for (const path of ["/diario", "/projetos/careflow"]) {
+    test(`${path} não expõe mais conteúdo do portfólio anterior`, async ({ page }) => {
+      // Act
+      const response = await page.goto(path);
+
+      // Assert
+      expect(response?.status()).toBe(404);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText("Página não encontrada");
+    });
+  }
 });
 
 test.describe("SEO", () => {
@@ -52,36 +54,17 @@ test.describe("SEO", () => {
     expect(body).toContain("Disallow: /");
   });
 
-  test("sitemap.xml lista os posts do diário", async ({ request }) => {
+  test("sitemap.xml lista as páginas públicas do portfólio", async ({ request }) => {
     // Act
     const response = await request.get("/sitemap.xml");
     const body = await response.text();
 
     // Assert
     expect(response.headers()["content-type"]).toContain("xml");
-    expect(body).toContain("/diario/fase-0-fundacao</loc>");
-    expect(body).toContain("/diario/fase-2-agenda-sem-dupla-reserva</loc>");
-    expect(body).toContain("/diario/fase-3-cofre-do-paciente</loc>");
-    expect(body).toContain("/diario/fase-4-consentimento-e-auditoria</loc>");
-    expect(body).toContain("/diario/fase-5-notificacoes-com-fallback</loc>");
-  });
-
-  test("um post declara URL canônica, Open Graph de artigo e imagem gerada", async ({
-    page,
-    request,
-  }) => {
-    // Act
-    await page.goto("/diario/fase-0-fundacao");
-    const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
-    const ogType = await page.locator('meta[property="og:type"]').getAttribute("content");
-    const ogImage = await page.locator('meta[property="og:image"]').getAttribute("content");
-    const image = await request.get(new URL(ogImage ?? "", page.url()).pathname);
-
-    // Assert
-    expect(canonical).toMatch(/\/diario\/fase-0-fundacao$/);
-    expect(ogType).toBe("article");
-    expect(image.status()).toBe(200);
-    expect(image.headers()["content-type"]).toBe("image/png");
+    expect(body).toContain("/projetos</loc>");
+    expect(body).toContain("/sobre</loc>");
+    expect(body).not.toContain("/diario");
+    expect(body).not.toContain("careflow");
   });
 
   for (const path of allPages) {
@@ -98,15 +81,15 @@ test.describe("SEO", () => {
     });
   }
 
-  test("um post publica dados estruturados de BlogPosting", async ({ page }) => {
+  test("Sobre publica dados estruturados da pessoa", async ({ page }) => {
     // Act
-    await page.goto("/diario/fase-2-agenda-sem-dupla-reserva");
+    await page.goto("/sobre");
     const json = await page.locator('script[type="application/ld+json"]').textContent();
 
     // Assert
     expect(JSON.parse(json ?? "{}")).toMatchObject({
-      "@type": "BlogPosting",
-      datePublished: "2026-10-14",
+      "@type": "Person",
+      name: "Alex Sandro Fagundes",
     });
   });
 });
