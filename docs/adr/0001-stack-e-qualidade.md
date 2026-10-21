@@ -9,7 +9,7 @@ O site precisa ser rápido, bem indexado, acessível e seguro, e servir de exemp
 
 ## Decisão
 
-- **Framework:** Next.js 16 (App Router) com TypeScript estrito e Tailwind CSS 4. Páginas estáticas por padrão; renderização dinâmica só onde houver dado em tempo real (Painel do CareFlow, fase 6).
+- **Framework:** Next.js 16 (App Router) com TypeScript estrito e Tailwind CSS 4. Páginas estáticas por padrão.
 - **Testes:** Vitest + Testing Library no padrão AAA, cobertura mínima de 80% (linhas, branches, funções e statements) aplicada no CI. Testes E2E com Playwright entram na fase 1.
 - **Estilo:** Prettier (com ordenação de classes Tailwind) e ESLint com as regras do Next.js.
 - **CI:** formatação, lint, checagem de tipos, testes com cobertura e build em todo PR; CodeQL para TypeScript e para os workflows.

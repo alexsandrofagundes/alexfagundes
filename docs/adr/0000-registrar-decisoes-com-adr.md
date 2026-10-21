@@ -14,4 +14,4 @@ Decisões com impacto em arquitetura, segurança, desempenho ou operação são 
 ## Consequências
 
 - Decisões são revisadas no mesmo PR do código.
-- O mesmo formato é usado no repositório [careflow](https://github.com/cleberSan/careflow).
+- O histórico das decisões fica disponível junto ao código do portfólio.
