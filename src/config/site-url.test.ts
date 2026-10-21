@@ -15,31 +15,31 @@ describe("resolveSiteUrl sem configuração", () => {
 describe("resolveSiteUrl com SITE_URL", () => {
   it("aceita uma origem https e libera indexação fora da Vercel", () => {
     // Act
-    const result = resolveSiteUrl({ SITE_URL: "https://cleber.dev" });
+    const result = resolveSiteUrl({ SITE_URL: "https://portfolio.example" });
 
     // Assert
-    expect(result.url.origin).toBe("https://cleber.dev");
+    expect(result.url.origin).toBe("https://portfolio.example");
     expect(result.indexable).toBe(true);
   });
 
   it("ignora espaços nas pontas", () => {
     // Act
-    const result = resolveSiteUrl({ SITE_URL: "  https://cleber.dev/  " });
+    const result = resolveSiteUrl({ SITE_URL: "  https://portfolio.example/  " });
 
     // Assert
-    expect(result.url.origin).toBe("https://cleber.dev");
+    expect(result.url.origin).toBe("https://portfolio.example");
   });
 
   it("tem prioridade sobre o domínio detectado na Vercel", () => {
     // Act
     const result = resolveSiteUrl({
-      SITE_URL: "https://cleber.dev",
+      SITE_URL: "https://portfolio.example",
       VERCEL_ENV: "production",
       VERCEL_PROJECT_PRODUCTION_URL: "portfolio-web.vercel.app",
     });
 
     // Assert
-    expect(result.url.origin).toBe("https://cleber.dev");
+    expect(result.url.origin).toBe("https://portfolio.example");
     expect(result.indexable).toBe(true);
   });
 
@@ -47,10 +47,13 @@ describe("resolveSiteUrl com SITE_URL", () => {
     "não libera indexação num ambiente %s da Vercel",
     (vercelEnv) => {
       // Act
-      const result = resolveSiteUrl({ SITE_URL: "https://cleber.dev", VERCEL_ENV: vercelEnv });
+      const result = resolveSiteUrl({
+        SITE_URL: "https://portfolio.example",
+        VERCEL_ENV: vercelEnv,
+      });
 
       // Assert
-      expect(result.url.origin).toBe("https://cleber.dev");
+      expect(result.url.origin).toBe("https://portfolio.example");
       expect(result.indexable).toBe(false);
     },
   );
@@ -66,7 +69,7 @@ describe("resolveSiteUrl com SITE_URL", () => {
     },
   );
 
-  it.each(["http://cleber.dev", "ftp://cleber.dev", "javascript:alert(1)"])(
+  it.each(["http://portfolio.example", "ftp://portfolio.example", "javascript:alert(1)"])(
     "recusa protocolo inseguro: %s",
     (raw) => {
       // Act
@@ -79,16 +82,16 @@ describe("resolveSiteUrl com SITE_URL", () => {
 
   it("recusa texto que não é URL", () => {
     // Act
-    const act = () => resolveSiteUrl({ SITE_URL: "cleber.dev" });
+    const act = () => resolveSiteUrl({ SITE_URL: "portfolio.example" });
 
     // Assert
     expect(act).toThrow("SITE_URL não é uma URL válida.");
   });
 
   it.each([
-    "https://cleber.dev/blog",
-    "https://cleber.dev/?utm=x",
-    "https://cleber.dev/#topo",
+    "https://portfolio.example/blog",
+    "https://portfolio.example/?utm=x",
+    "https://portfolio.example/#topo",
     "https://admin:segredo@cleber.dev",
   ])("recusa valores além da origem: %s", (raw) => {
     // Act

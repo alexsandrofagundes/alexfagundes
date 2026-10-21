@@ -5,20 +5,20 @@ import { ExternalLink } from "./external-link";
 describe("ExternalLink", () => {
   it("abre em nova aba sem expor window.opener", () => {
     // Arrange
-    render(<ExternalLink href="https://github.com/cleberSan">GitHub</ExternalLink>);
+    render(<ExternalLink href="https://github.com/alexsandrofagundes">GitHub</ExternalLink>);
 
     // Act
     const link = screen.getByRole("link", { name: /^GitHub/ });
 
     // Assert
-    expect(link).toHaveAttribute("href", "https://github.com/cleberSan");
+    expect(link).toHaveAttribute("href", "https://github.com/alexsandrofagundes");
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveAttribute("rel", "noopener noreferrer");
   });
 
   it("avisa leitores de tela que abre em nova aba", () => {
     // Arrange
-    render(<ExternalLink href="https://github.com/cleberSan">GitHub</ExternalLink>);
+    render(<ExternalLink href="https://github.com/alexsandrofagundes">GitHub</ExternalLink>);
 
     // Act
     const link = screen.getByRole("link");

@@ -1,56 +1,36 @@
 import { describe, expect, it } from "vitest";
-import { careflow, careflowPhases } from "./careflow";
-import { getPostBySlug } from "./posts";
-import { careflowTooling, stackGroups } from "./stack";
+import { portfolioProjects } from "./projects";
+import { stackGroups } from "./stack";
 
-const evidence = [...stackGroups.flatMap((group) => group.items), ...careflowTooling]
-  .map((item) => item.evidence)
-  .filter((item) => item !== undefined);
-
-describe("stack", () => {
-  it("não repete ids de grupo, usados como âncoras", () => {
+describe("conteúdo do portfólio", () => {
+  it("não repete ids de grupos de competências", () => {
     // Arrange
     const ids = stackGroups.map((group) => group.id);
 
-    // Act
-    const unique = new Set(ids);
-
     // Assert
-    expect(unique.size).toBe(ids.length);
+    expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it.each(evidence)(
-    "evidência '$label' aponta para um repositório público do autor",
-    ({ href }) => {
-      // Assert
-      expect(href).toMatch(/^https:\/\/github\.com\/cleberSan\/(careflow|portfolio-web)(\/|$)/);
-    },
-  );
-});
-
-describe("careflow", () => {
-  it("numera as fases em sequência a partir de zero", () => {
-    // Act
-    const numbers = careflowPhases.map((phase) => phase.number);
+  it("inclui tecnologias e áreas do currículo", () => {
+    // Arrange
+    const items = stackGroups.flatMap((group) => group.items);
 
     // Assert
-    expect(numbers).toEqual(numbers.map((_, index) => index));
+    expect(items).toContain("C#");
+    expect(items).toContain("Node.js");
+    expect(items).toContain("TypeScript");
+    expect(items).toContain("BFF");
+    expect(items).toContain("Mini-FIX");
   });
 
-  it.each(careflowPhases.filter((phase) => phase.postSlug !== undefined))(
-    "fase $number aponta para um post que existe",
-    (phase) => {
-      // Act
-      const post = getPostBySlug(phase.postSlug ?? "");
+  it("lista projetos distintos com links para os repositórios do GitHub", () => {
+    // Arrange
+    const names = portfolioProjects.map((project) => project.name);
 
-      // Assert
-      expect(post?.phase).toBe(phase.number);
-    },
-  );
-
-  it("usa apenas links https", () => {
     // Assert
-    expect(careflow.repository).toMatch(/^https:\/\//);
-    expect(careflow.adrs).toMatch(/^https:\/\//);
+    expect(new Set(names).size).toBe(names.length);
+    for (const project of portfolioProjects) {
+      expect(project.href).toMatch(/^https:\/\/github\.com\/alexsandrofagundes\//);
+    }
   });
 });

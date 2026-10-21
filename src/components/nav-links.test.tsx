@@ -5,12 +5,12 @@ import { isActivePath, NavLinks } from "./nav-links";
 
 describe("isActivePath", () => {
   it.each([
-    ["/diario", "/diario", true],
-    ["/diario/fase-0-fundacao", "/diario", true],
-    ["/diario-antigo", "/diario", false],
-    ["/", "/diario", false],
-    [undefined, "/diario", false],
-    ["", "/diario", false],
+    ["/projetos", "/projetos", true],
+    ["/projetos/um-projeto", "/projetos", true],
+    ["/projetos-antigos", "/projetos", false],
+    ["/", "/projetos", false],
+    [undefined, "/projetos", false],
+    ["", "/projetos", false],
   ])("pathname %j em %s => %s", (pathname, href, expected) => {
     // Act
     const active = isActivePath(pathname, href);
@@ -31,10 +31,10 @@ describe("NavLinks", () => {
 
   it("marca apenas a seção atual com aria-current", () => {
     // Act
-    render(<NavLinks items={navigation} pathname="/diario/fase-0-fundacao" />);
+    render(<NavLinks items={navigation} pathname="/projetos" />);
 
     // Assert
-    expect(screen.getByRole("link", { name: "Diário" })).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("link", { name: "Projetos" })).toHaveAttribute("aria-current", "page");
     expect(screen.getByRole("link", { name: "Sobre" })).not.toHaveAttribute("aria-current");
   });
 

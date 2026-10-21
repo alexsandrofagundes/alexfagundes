@@ -15,9 +15,9 @@ describe("NotFound", () => {
       "href",
       "/",
     );
-    expect(screen.getByRole("link", { name: "Ver o diário de bordo" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Ver os projetos" })).toHaveAttribute(
       "href",
-      "/diario",
+      "/projetos",
     );
   });
 });

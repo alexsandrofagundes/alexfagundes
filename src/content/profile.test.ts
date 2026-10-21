@@ -12,10 +12,10 @@ import {
 
 describe("monthsBetween", () => {
   it.each([
-    ["2025-04", "2025-09", 6],
-    ["2024-06", "2025-05", 12],
-    ["2020-11", "2024-06", 44],
-    ["2025-10", "2025-10", 1],
+    ["2023-10", "2023-10", 1],
+    ["2022-12", "2023-10", 11],
+    ["2020-02", "2021-06", 17],
+    ["2011-06", "2012-01", 8],
   ] as const)("conta de %s a %s como %i meses, incluindo os dois", (start, end, months) => {
     // Assert
     expect(monthsBetween(start, end)).toBe(months);
@@ -28,7 +28,7 @@ describe("formatDuration", () => {
     [4, "4 meses"],
     [12, "1 ano"],
     [13, "1 ano e 1 mês"],
-    [44, "3 anos e 8 meses"],
+    [17, "1 ano e 5 meses"],
   ])("escreve %i meses como '%s'", (months, text) => {
     // Assert
     expect(formatDuration(months)).toBe(text);
@@ -36,27 +36,34 @@ describe("formatDuration", () => {
 });
 
 describe("formatPeriod", () => {
-  it("mostra início, fim e duração de um cargo encerrado", () => {
+  it("mostra o período informado e a duração para um cargo encerrado", () => {
     // Assert
-    expect(formatPeriod({ start: "2020-11", end: "2024-06" })).toBe(
-      "nov 2020 – jun 2024 · 3 anos e 8 meses",
+    expect(formatPeriod({ start: "2020-02", end: "2021-06" })).toBe(
+      "fev 2020 – jun 2021 · 1 ano e 5 meses",
     );
   });
 
-  it("mostra 'atual' no cargo em andamento, sem duração que envelhece", () => {
+  it("preserva intervalos informados apenas por ano", () => {
     // Assert
-    expect(formatPeriod({ start: "2025-10" })).toBe("out 2025 – atual");
+    expect(formatPeriod({ start: "1994-01", end: "2009-05", periodLabel: "1994–2009" })).toBe(
+      "1994–2009",
+    );
+  });
+
+  it("mostra 'atual' no cargo em andamento", () => {
+    // Assert
+    expect(formatPeriod({ start: "2023-10" })).toBe("out 2023 – atual");
   });
 
   it("formata o mês abreviado em português", () => {
     // Assert
-    expect(formatYearMonth("2019-01")).toBe("jan 2019");
+    expect(formatYearMonth("2023-10")).toBe("out 2023");
     expect(formatYearMonth("2021-12")).toBe("dez 2021");
   });
 });
 
 describe("profile", () => {
-  it("lista os cargos do mais recente para o mais antigo", () => {
+  it("lista as experiências da mais recente para a mais antiga", () => {
     // Act
     const starts = profile.experiences.map((experience) => experience.start);
 
@@ -64,7 +71,7 @@ describe("profile", () => {
     expect(starts).toEqual([...starts].sort().reverse());
   });
 
-  it("tem exatamente um cargo atual, o primeiro da lista", () => {
+  it("tem uma única experiência atual, a primeira da lista", () => {
     // Act
     const current = profile.experiences.filter((experience) => !("end" in experience));
 
@@ -73,7 +80,7 @@ describe("profile", () => {
     expect(currentExperience).toBe(profile.experiences[0]);
   });
 
-  it("nunca termina um cargo antes de começar", () => {
+  it("nunca termina uma experiência antes de começar", () => {
     // Assert
     for (const experience of profile.experiences) {
       const end: YearMonth | undefined = "end" in experience ? experience.end : undefined;
@@ -83,9 +90,9 @@ describe("profile", () => {
     }
   });
 
-  it("começa a carreira no primeiro cargo e conta anos completos", () => {
+  it("conta os anos de experiência desde o início da carreira informado", () => {
     // Assert
     expect(profile.careerStart).toBe(profile.experiences.at(-1)?.start);
-    expect(careerYears()).toBe(7);
+    expect(careerYears()).toBe(32);
   });
 });

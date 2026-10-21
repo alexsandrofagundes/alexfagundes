@@ -25,13 +25,12 @@ export function OgCard({ eyebrow, title, subtitle }: OgCardProps) {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: 72,
-        // Mesmo visual "Sala de controle" do site: fundo de painel com quadriculado discreto.
-        background: "#0a111c",
+        background: "#0f172a",
         backgroundImage:
-          "linear-gradient(rgba(103,232,249,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(103,232,249,0.07) 1px, transparent 1px)",
+          "linear-gradient(rgba(147,197,253,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(147,197,253,0.07) 1px, transparent 1px)",
         backgroundSize: "48px 48px",
-        color: "#dbe6f3",
-        borderTop: "8px solid #67e8f9",
+        color: "#e2e8f0",
+        borderTop: "8px solid #60a5fa",
       }}
     >
       <div
@@ -40,12 +39,12 @@ export function OgCard({ eyebrow, title, subtitle }: OgCardProps) {
           alignItems: "center",
           gap: 16,
           fontSize: 28,
-          color: "#67e8f9",
+          color: "#93c5fd",
           letterSpacing: 4,
         }}
       >
         <div
-          style={{ display: "flex", width: 14, height: 14, borderRadius: 7, background: "#67e8f9" }}
+          style={{ display: "flex", width: 14, height: 14, borderRadius: 7, background: "#93c5fd" }}
         />
         {eyebrow.toUpperCase()}
       </div>

@@ -16,10 +16,15 @@ describe("serializeJsonLd", () => {
 describe("JsonLd", () => {
   it("renderiza um script do tipo application/ld+json", () => {
     // Act
-    const { container } = render(<JsonLd data={{ "@type": "Person", name: "Cleber" }} />);
+    const { container } = render(
+      <JsonLd data={{ "@type": "Person", name: "Alex Sandro Fagundes" }} />,
+    );
 
     // Assert
     const script = container.querySelector('script[type="application/ld+json"]');
-    expect(JSON.parse(script?.textContent ?? "{}")).toEqual({ "@type": "Person", name: "Cleber" });
+    expect(JSON.parse(script?.textContent ?? "{}")).toEqual({
+      "@type": "Person",
+      name: "Alex Sandro Fagundes",
+    });
   });
 });

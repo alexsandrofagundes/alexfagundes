@@ -19,11 +19,6 @@ export function SiteFooter() {
               GitHub
             </ExternalLink>
           </li>
-          <li>
-            <ExternalLink href={site.links.source} className="hover:text-foreground underline">
-              Código deste site
-            </ExternalLink>
-          </li>
         </ul>
       </div>
     </footer>

@@ -1,28 +1,24 @@
 export const site = {
-  name: "Cleber Costa Santos",
-  role: "Engenheiro de Software Full-Stack Sênior",
+  name: "Alex Sandro Fagundes",
+  role: "Analista de Engenharia de Software Pleno",
   description:
-    "Construo sistemas críticos, microsserviços distribuídos e frontends modernos, com foco em resiliência, segurança e observabilidade de ponta a ponta.",
+    "Profissional de tecnologia com experiência em C#, .NET, Node.js, TypeScript, APIs REST, BFF e sistemas corporativos críticos.",
   focusAreas: [
-    "Sistemas críticos e de alta disponibilidade",
-    "Microsserviços distribuídos em .NET",
-    "Frontends modernos com React, Angular e Next.js",
-    "Observabilidade com OpenTelemetry",
-    "Segurança e privacidade por design",
+    "Desenvolvimento com C#, .NET, Node.js e TypeScript",
+    "APIs REST e arquitetura BFF",
+    "Modernização e integração de sistemas corporativos",
+    "Mercado financeiro, saúde e seguros",
+    "Soluções fiscais, ERP e recursos humanos",
   ],
   sectors: [
-    "Pagamentos digitais",
-    "Fundos de investimento",
-    "Gestão de estacionamentos",
-    "Saúde",
-    "Previdência",
-    "Educação",
+    "Mercado financeiro e de capitais",
+    "Saúde e seguros",
+    "ERP e sistemas fiscais",
+    "Recursos humanos e folha de pagamento",
   ],
   links: {
-    github: "https://github.com/cleberSan",
-    linkedin: "https://www.linkedin.com/in/cleber-costa-santos/",
-    careflow: "https://github.com/cleberSan/careflow",
-    source: "https://github.com/cleberSan/portfolio-web",
+    github: "https://github.com/alexsandrofagundes",
+    linkedin: "https://www.linkedin.com/in/alexsandrofagundes/",
   },
 } as const;
 
@@ -30,18 +26,9 @@ export type NavigationItem = { href: `/${string}`; label: string };
 
 export const navigation: readonly NavigationItem[] = [
   { href: "/projetos", label: "Projetos" },
-  { href: "/diario", label: "Diário" },
   { href: "/stack", label: "Stack" },
   { href: "/sobre", label: "Sobre" },
 ];
 
-/** Rotas sem parâmetros, usadas pelo sitemap e pelos testes E2E. */
-export const staticRoutes = [
-  "/",
-  "/projetos",
-  "/projetos/careflow",
-  "/projetos/careflow/painel",
-  "/diario",
-  "/stack",
-  "/sobre",
-] as const;
+/** Rotas públicas, usadas pelo sitemap e pelos testes E2E. */
+export const staticRoutes = ["/", "/projetos", "/stack", "/sobre"] as const;

@@ -6,10 +6,10 @@ import { OgCard, ogSize } from "./og-card";
 describe("OgCard", () => {
   it("mostra chamada, título, subtítulo e assinatura", () => {
     // Act
-    render(<OgCard eyebrow="Diário de bordo" title="Título" subtitle="Subtítulo" />);
+    render(<OgCard eyebrow="Portfólio" title="Título" subtitle="Subtítulo" />);
 
     // Assert
-    expect(screen.getByText("DIÁRIO DE BORDO")).toBeInTheDocument();
+    expect(screen.getByText("PORTFÓLIO")).toBeInTheDocument();
     expect(screen.getByText("Título")).toBeInTheDocument();
     expect(screen.getByText("Subtítulo")).toBeInTheDocument();
     expect(screen.getByText(`${site.name} · ${site.role}`)).toBeInTheDocument();

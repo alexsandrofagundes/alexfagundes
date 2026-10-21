@@ -6,32 +6,32 @@ import { ExperienceTimeline } from "@/components/experience-timeline";
 import { PageHeader } from "@/components/page-header";
 import { site } from "@/config/site";
 import { siteUrl } from "@/config/site-url";
-import { currentExperience, formatYearMonth, profile } from "@/content/profile";
+import { currentExperience, profile } from "@/content/profile";
 import { stackGroups } from "@/content/stack";
 import { formatList } from "@/lib/format-list";
 import { pageMetadata } from "@/lib/metadata";
 
 const description =
-  "Trajetória, formação e competências de Cleber Costa Santos, engenheiro de software full-stack sênior em sistemas críticos de pagamentos, fundos de investimento, saúde, previdência e educação.";
+  "Trajetória profissional, formação e competências de Alex Sandro Fagundes em engenharia de software, mercado financeiro, saúde, seguros e sistemas corporativos.";
 
 export const metadata: Metadata = pageMetadata({ title: "Sobre", description, path: "/sobre" });
 
 const practices = [
   {
-    title: "Arquitetura orientada a domínio",
-    text: "DDD, Clean Architecture e Arquitetura Hexagonal para manter regra de negócio explícita, testável e independente de infraestrutura.",
+    title: "Modernização de sistemas",
+    text: "Evolução de aplicações legadas com serviços e arquiteturas BFF em Node.js e TypeScript, mantendo integrações com sistemas corporativos.",
   },
   {
-    title: "Testes antes da confiança",
-    text: "TDD e testes automatizados em todos os níveis, com portões de qualidade no CI em vez de revisão só no olho.",
+    title: "Integração entre plataformas",
+    text: "Desenvolvimento de APIs REST e Web Services para comunicação entre aplicações, serviços internos, SAP, Salesforce e sistemas mainframe.",
   },
   {
-    title: "Observabilidade de ponta a ponta",
-    text: "Logs estruturados, métricas e traces com Datadog, Instana, OpenTelemetry e Serilog, para entender o sistema em produção.",
+    title: "Sistemas críticos em produção",
+    text: "Sustentação e monitoramento de aplicações de mercado financeiro, saúde e seguros, com análise de incidentes e foco na continuidade operacional.",
   },
   {
-    title: "IA como ferramenta, não como atalho",
-    text: "Claude Code, GitHub Copilot e Deadalus AI para acelerar e qualificar entregas, sempre com revisão humana do que vai para produção.",
+    title: "Aprendizado contínuo",
+    text: "Atualização técnica em desenvolvimento de software, cloud, segurança de APIs, inteligência artificial e práticas ágeis.",
   },
 ] as const;
 
@@ -50,11 +50,8 @@ export default function SobrePage() {
           ...(currentExperience
             ? { worksFor: { "@type": "Organization", name: currentExperience.company } }
             : {}),
-          alumniOf: profile.education.map((education) => ({
-            "@type": "CollegeOrUniversity",
-            name: education.institution,
-          })),
-          knowsAbout: stackGroups.flatMap((group) => group.items.map((item) => item.name)),
+          alumniOf: { "@type": "CollegeOrUniversity", name: profile.education.institution },
+          knowsAbout: stackGroups.flatMap((group) => group.items),
         }}
       />
 
@@ -71,18 +68,17 @@ export default function SobrePage() {
             <p key={paragraph}>{paragraph}</p>
           ))}
         </div>
-        <dl className="border-border bg-border grid gap-px overflow-hidden rounded-lg border sm:grid-cols-3">
+        <dl className="border-border bg-border grid gap-px overflow-hidden rounded-lg border sm:grid-cols-2">
           <div className="bg-surface space-y-1 p-4">
             <dt className="text-muted font-mono text-xs uppercase">Base</dt>
             <dd>{profile.location}</dd>
           </div>
           <div className="bg-surface space-y-1 p-4">
             <dt className="text-muted font-mono text-xs uppercase">Formação</dt>
-            <dd>Análise e Desenvolvimento de Sistemas</dd>
-          </div>
-          <div className="bg-surface space-y-1 p-4">
-            <dt className="text-muted font-mono text-xs uppercase">Idiomas</dt>
-            <dd>{profile.languages.map((language) => language.name).join(" e ")}</dd>
+            <dd>
+              {profile.education.course} · {profile.education.institution} (
+              {profile.education.graduation})
+            </dd>
           </div>
         </dl>
       </section>
@@ -113,64 +109,42 @@ export default function SobrePage() {
           Formação e certificações
         </h2>
         <ul className="space-y-3">
-          {profile.education.map((education) => (
-            <li key={education.course} className="border-border rounded-lg border p-4">
-              <p className="font-semibold">{education.course}</p>
-              <p className="text-muted font-mono text-sm">
-                {education.institution} · {formatYearMonth(education.start)} –{" "}
-                {formatYearMonth(education.end)}
-              </p>
-            </li>
-          ))}
+          <li className="border-border rounded-lg border p-4">
+            <p className="font-semibold">{profile.education.course}</p>
+            <p className="text-muted font-mono text-sm">
+              {profile.education.institution} · Conclusão em {profile.education.graduation}
+            </p>
+          </li>
         </ul>
-        <div className="grid gap-6 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-          <div className="space-y-3">
-            <h3 className="font-semibold">Certificações</h3>
-            <ul className="text-muted list-disc space-y-1.5 pl-5">
-              {profile.certifications.map((certification) => (
-                <li key={certification}>{certification}</li>
-              ))}
-            </ul>
-          </div>
-          <div className="space-y-3">
-            <h3 className="font-semibold">Idiomas</h3>
-            <dl className="space-y-1.5">
-              {profile.languages.map((language) => (
-                <div key={language.name} className="flex flex-wrap justify-between gap-x-3">
-                  <dt>{language.name}</dt>
-                  <dd className="text-muted">{language.level}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+        <div className="space-y-3">
+          <h3 className="font-semibold">Certificações e capacitações</h3>
+          <ul className="text-muted list-disc space-y-1.5 pl-5">
+            {profile.certifications.map((certification) => (
+              <li key={certification}>{certification}</li>
+            ))}
+          </ul>
         </div>
       </section>
 
       <section aria-labelledby="para-quem" className="space-y-4">
         <h2 id="para-quem" className="text-2xl font-semibold tracking-tight">
-          Para quem
+          Áreas de atuação
         </h2>
         <p className="text-muted leading-relaxed">
-          Empresas que precisam de soluções críticas em {formatList(site.sectors)}, e startups e
-          scale-ups que buscam arquiteturas modernas, escaláveis e seguras.
+          Minha trajetória profissional inclui projetos e sistemas nos segmentos de{" "}
+          {formatList(site.sectors)}.
         </p>
       </section>
 
       <section aria-labelledby="vitrine" className="space-y-4">
         <h2 id="vitrine" className="text-2xl font-semibold tracking-tight">
-          Trabalho à vista
+          Projetos públicos
         </h2>
         <p className="text-muted leading-relaxed">
-          O{" "}
-          <Link href="/projetos/careflow" className="text-foreground underline">
-            CareFlow
-          </Link>{" "}
-          é construído em público, fase a fase, para mostrar o processo e não só o resultado. Cada
-          decisão fica registrada em ADRs e cada fase vira um post no{" "}
-          <Link href="/diario" className="text-foreground underline">
-            diário de bordo
+          Além da experiência em sistemas corporativos, mantenho projetos de estudo e código aberto.
+          <Link href="/projetos" className="text-foreground ml-1 underline">
+            Conheça os projetos em destaque.
           </Link>
-          .
         </p>
       </section>
 
@@ -183,7 +157,7 @@ export default function SobrePage() {
           <ExternalLink href={site.links.linkedin} className="text-foreground underline">
             LinkedIn
           </ExternalLink>
-          . O código de tudo o que aparece aqui está no{" "}
+          . Meus projetos de código aberto estão no{" "}
           <ExternalLink href={site.links.github} className="text-foreground underline">
             GitHub
           </ExternalLink>

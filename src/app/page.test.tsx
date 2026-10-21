@@ -1,23 +1,23 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { site } from "@/config/site";
-import { careflow, careflowPhases } from "@/content/careflow";
+import { portfolioProjects } from "@/content/projects";
 import { careerYears, currentExperience, profile } from "@/content/profile";
 import { stackGroups } from "@/content/stack";
-import { getLatestPosts } from "@/content/posts";
 import Home, { metadata } from "./page";
 
 describe("Home", () => {
-  it("apresenta nome e papel", () => {
+  it("apresenta nome, papel e resumo profissional", () => {
     // Act
     render(<Home />);
 
     // Assert
     expect(screen.getByRole("heading", { level: 1, name: site.name })).toBeInTheDocument();
     expect(screen.getByText(site.role)).toBeInTheDocument();
+    expect(screen.getByText(/C#.*\.NET.*Node\.js.*TypeScript/)).toBeInTheDocument();
   });
 
-  it("mostra os cargos mais recentes, com o atual primeiro", () => {
+  it("mostra as experiências mais recentes e um link para a trajetória completa", () => {
     // Act
     render(<Home />);
 
@@ -43,83 +43,67 @@ describe("Home", () => {
     }
   });
 
-  it("leva à trajetória, ao Painel, ao projeto CareFlow e ao diário", () => {
+  it("leva para a trajetória, projetos, stack e LinkedIn", () => {
     // Act
     render(<Home />);
 
     // Assert
-    expect(screen.getByRole("link", { name: "Conhecer minha trajetória" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Conheça minha trajetória" })).toHaveAttribute(
       "href",
       "/sobre",
     );
-    expect(screen.getByRole("link", { name: "Abrir o Painel do CareFlow" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Ver todos os projetos" })).toHaveAttribute(
       "href",
-      "/projetos/careflow/painel",
+      "/projetos",
     );
-    expect(screen.getByRole("link", { name: "Ver arquitetura e roadmap" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Ver tecnologias e domínios" })).toHaveAttribute(
       "href",
-      "/projetos/careflow",
+      "/stack",
     );
-    expect(screen.getByRole("link", { name: "Ler o diário de bordo" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Vamos conversar" })).toHaveAttribute(
       "href",
-      "/diario",
+      site.links.linkedin,
     );
   });
 
-  it("mostra os posts mais recentes do diário", () => {
+  it("apresenta projetos públicos do GitHub", () => {
     // Act
     render(<Home />);
 
     // Assert
-    const section = screen.getByRole("region", { name: "Diário de bordo" });
-    for (const post of getLatestPosts(2)) {
-      expect(within(section).getByRole("heading", { level: 3, name: post.title })).toBeVisible();
+    const section = screen.getByRole("region", { name: "Projetos públicos" });
+    for (const project of portfolioProjects.slice(0, 2)) {
+      expect(within(section).getByRole("heading", { name: project.name })).toBeVisible();
     }
   });
 
-  it("lista os setores atendidos", () => {
+  it("lista as áreas de atuação", () => {
     // Act
     render(<Home />);
 
     // Assert
-    const section = screen.getByRole("region", { name: "Para quem eu trabalho" });
-    expect(within(section).getAllByRole("listitem")).toHaveLength(site.sectors.length);
+    const list = screen.getByRole("list", { name: /Experiência em diferentes domínios/ });
+    expect(within(list).getAllByRole("listitem")).toHaveLength(site.sectors.length);
   });
 
-  it("mostra a topologia do CareFlow com todos os serviços", () => {
+  it("deriva os indicadores da trajetória profissional", () => {
     // Act
     render(<Home />);
 
     // Assert
-    const topology = screen.getByRole("img", { name: /Topologia do CareFlow/ });
-    for (const service of careflow.services) {
-      expect(within(topology).getByText(service.name)).toBeInTheDocument();
-    }
-  });
-
-  it("deriva os indicadores do perfil e do CareFlow", () => {
-    // Arrange
-    const done = careflowPhases.filter((phase) => phase.status === "concluida").length;
-
-    // Act
-    render(<Home />);
-
-    // Assert
-    expect(screen.getByText(`${careerYears()} anos`)).toBeInTheDocument();
+    expect(screen.getByText(`${Math.floor(careerYears() / 10) * 10}+`)).toBeInTheDocument();
+    expect(screen.getByText(String(site.sectors.length))).toBeInTheDocument();
     expect(screen.getByText(String(profile.experiences.length))).toBeInTheDocument();
-    expect(screen.getByText(String(done))).toBeInTheDocument();
-    expect(
-      screen.getByRole("link", { name: "fases do CareFlow entregues em público" }),
-    ).toHaveAttribute("href", "/projetos/careflow");
+    expect(screen.getByText(String(portfolioProjects.length))).toBeInTheDocument();
   });
 
-  it("mostra o cargo atual", () => {
+  it("mostra a posição atual informada no currículo", () => {
     // Act
     render(<Home />);
 
     // Assert
     expect(
-      screen.getByText(new RegExp(`^Agora: .* na ${currentExperience?.company}`)),
+      screen.getByText(new RegExp(`^Atualmente: .* na ${currentExperience?.company}`)),
     ).toBeInTheDocument();
   });
 

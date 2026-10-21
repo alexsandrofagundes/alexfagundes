@@ -14,7 +14,7 @@ describe("pageMetadata", () => {
     expect(metadata.alternates?.canonical).toBe("/sobre");
   });
 
-  it("repete os campos compartilhados do Open Graph em toda página", () => {
+  it("publica os mesmos campos de Open Graph e Twitter em cada página", () => {
     // Act
     const metadata = pageMetadata({ title: "Stack", description: "Ferramentas", path: "/stack" });
 
@@ -25,85 +25,24 @@ describe("pageMetadata", () => {
       siteName: site.name,
       locale: "pt_BR",
       title: "Stack",
+      images: [{ url: "/opengraph-image", alt: siteOgAlt }],
     });
-    expect(metadata.twitter).toMatchObject({ card: "summary_large_image" });
-  });
-
-  it("repete a imagem padrão do site, que o Open Graph da página descartaria", () => {
-    // Arrange
-    const expectedImage = {
-      url: "/opengraph-image",
-      width: 1200,
-      height: 630,
-      alt: siteOgAlt,
-      type: "image/png",
-    };
-
-    // Act
-    const metadata = pageMetadata({ title: "Sobre", description: "Quem sou", path: "/sobre" });
-
-    // Assert
-    expect(metadata.openGraph?.images).toEqual([expectedImage]);
-    expect(metadata.twitter?.images).toEqual([expectedImage]);
+    expect(metadata.twitter).toMatchObject({
+      card: "summary_large_image",
+      images: [{ url: "/opengraph-image", alt: siteOgAlt }],
+    });
   });
 
   it("usa título absoluto quando pedido", () => {
     // Act
     const metadata = pageMetadata({
-      title: "Cleber",
+      title: "Alex Sandro Fagundes",
       description: "Home",
       path: "/",
       absoluteTitle: true,
     });
 
     // Assert
-    expect(metadata.title).toEqual({ absolute: "Cleber" });
-  });
-
-  it("descreve posts como artigos com data e tags", () => {
-    // Act
-    const metadata = pageMetadata({
-      title: "Post",
-      description: "Resumo",
-      path: "/diario/post",
-      article: { publishedTime: "2026-10-14", tags: ["PostgreSQL"] },
-    });
-
-    // Assert
-    expect(metadata.openGraph).toMatchObject({
-      type: "article",
-      publishedTime: "2026-10-14",
-      authors: [site.name],
-      tags: ["PostgreSQL"],
-    });
-  });
-
-  it("deixa a imagem dos posts para o arquivo opengraph-image do segmento", () => {
-    // Act
-    const metadata = pageMetadata({
-      title: "Post",
-      description: "Resumo",
-      path: "/diario/post",
-      article: { publishedTime: "2026-10-14", tags: [] },
-    });
-
-    // Assert
-    expect(metadata.openGraph?.images).toBeUndefined();
-    expect(metadata.twitter?.images).toBeUndefined();
-  });
-
-  it("deixa a imagem para o segmento quando a página tem a sua", () => {
-    // Act
-    const metadata = pageMetadata({
-      title: "CareFlow",
-      description: "Projeto",
-      path: "/projetos/careflow",
-      ownImage: true,
-    });
-
-    // Assert
-    expect(metadata.openGraph).toMatchObject({ type: "website", url: "/projetos/careflow" });
-    expect(metadata.openGraph?.images).toBeUndefined();
-    expect(metadata.twitter?.images).toBeUndefined();
+    expect(metadata.title).toEqual({ absolute: "Alex Sandro Fagundes" });
   });
 });

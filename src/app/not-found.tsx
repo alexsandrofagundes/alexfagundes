@@ -14,8 +14,8 @@ export default function NotFound() {
           </Link>
         </li>
         <li>
-          <Link href="/diario" className="font-medium underline underline-offset-4">
-            Ver o diário de bordo
+          <Link href="/projetos" className="font-medium underline underline-offset-4">
+            Ver os projetos
           </Link>
         </li>
       </ul>

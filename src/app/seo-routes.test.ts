@@ -1,10 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { staticRoutes } from "@/config/site";
 import type { SiteUrlEnv } from "@/config/site-url";
-import { getAllPosts } from "@/content/posts";
 
-// `siteUrl` é lido na carga do módulo, então cada teste recarrega as rotas com o ambiente desejado.
-// Variáveis não informadas ficam vazias para o resultado não depender da máquina que roda o teste.
 async function loadRoutes(env: SiteUrlEnv) {
   vi.resetModules();
   vi.stubEnv("SITE_URL", env.SITE_URL ?? "");
@@ -26,63 +23,53 @@ describe("robots.txt", () => {
     // Arrange
     const { robots } = await loadRoutes({});
 
-    // Act
-    const result = robots();
-
     // Assert
-    expect(result.rules).toEqual({ userAgent: "*", disallow: "/" });
+    expect(robots().rules).toEqual({ userAgent: "*", disallow: "/" });
   });
 
   it("libera rastreamento com SITE_URL configurada", async () => {
     // Arrange
-    const { robots } = await loadRoutes({ SITE_URL: "https://cleber.dev" });
-
-    // Act
-    const result = robots();
+    const { robots } = await loadRoutes({ SITE_URL: "https://alexfagundes.example" });
 
     // Assert
-    expect(result.sitemap).toBe("https://cleber.dev/sitemap.xml");
+    expect(robots().sitemap).toBe("https://alexfagundes.example/sitemap.xml");
   });
 
-  it("libera rastreamento na produção da Vercel sem nenhuma variável manual", async () => {
+  it("libera rastreamento na produção da Vercel sem configuração manual", async () => {
     // Arrange
     const { robots } = await loadRoutes({
       VERCEL_ENV: "production",
       VERCEL_PROJECT_PRODUCTION_URL: "portfolio-web.vercel.app",
     });
 
-    // Act
-    const result = robots();
-
     // Assert
-    expect(result.sitemap).toBe("https://portfolio-web.vercel.app/sitemap.xml");
+    expect(robots().sitemap).toBe("https://portfolio-web.vercel.app/sitemap.xml");
   });
 
-  it("bloqueia rastreamento num preview da Vercel", async () => {
+  it("bloqueia rastreamento em um preview da Vercel", async () => {
     // Arrange
     const { robots } = await loadRoutes({
       VERCEL_ENV: "preview",
       VERCEL_PROJECT_PRODUCTION_URL: "portfolio-web.vercel.app",
     });
 
-    // Act
-    const result = robots();
-
     // Assert
-    expect(result.rules).toEqual({ userAgent: "*", disallow: "/" });
+    expect(robots().rules).toEqual({ userAgent: "*", disallow: "/" });
   });
 });
 
 describe("sitemap.xml", () => {
-  it("inclui todas as rotas fixas e todos os posts na origem configurada", async () => {
+  it("lista somente rotas públicas na origem configurada", async () => {
     // Arrange
-    const { sitemap } = await loadRoutes({ SITE_URL: "https://cleber.dev" });
+    const { sitemap } = await loadRoutes({ SITE_URL: "https://alexfagundes.example" });
 
     // Act
     const result = sitemap();
 
     // Assert
-    expect(result).toHaveLength(staticRoutes.length + getAllPosts().length);
-    expect(result.every((entry) => entry.url.startsWith("https://cleber.dev/"))).toBe(true);
+    expect(result.map((entry) => new URL(entry.url).pathname)).toEqual(staticRoutes);
+    expect(result.every((entry) => entry.url.startsWith("https://alexfagundes.example/"))).toBe(
+      true,
+    );
   });
 });

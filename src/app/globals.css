@@ -1,20 +1,16 @@
 @import "tailwindcss";
 
-/*
- * Visual "Sala de controle": o site lê como um painel de operação. O escuro é a assinatura e o
- * claro tem o mesmo cuidado; o tema segue a preferência do sistema do visitante.
- * Contraste mínimo AA (4,5:1) verificado pelo axe nos testes E2E, nos dois temas.
- */
+/* O tema acompanha a preferência do sistema e mantém contraste legível nos dois modos. */
 :root {
   --background: #f6f8fb;
   --foreground: #0c1726;
   --muted: #475569;
-  --accent: #0e7490;
+  --accent: #1d4ed8;
   --border: #d3dce7;
   --surface: #eaf0f6;
   --ok: #15803d;
   --warn: #92400e;
-  --grid-line: rgb(14 116 144 / 0.08);
+  --grid-line: rgb(29 78 216 / 0.08);
 }
 
 @theme inline {
@@ -35,12 +31,12 @@
     --background: #0a111c;
     --foreground: #dbe6f3;
     --muted: #94a3b8;
-    --accent: #67e8f9;
+    --accent: #93c5fd;
     --border: #1d2c42;
     --surface: #0f1a29;
     --ok: #4ade80;
     --warn: #fbbf24;
-    --grid-line: rgb(103 232 249 / 0.06);
+    --grid-line: rgb(147 197 253 / 0.07);
     color-scheme: dark;
   }
 }
@@ -57,40 +53,13 @@ body {
   border-radius: 2px;
 }
 
-/* Quadriculado discreto de sala de controle, que some nas bordas. */
-.control-grid {
+/* Textura sutil no destaque principal, que desaparece nas bordas. */
+.profile-grid {
   background-image:
     linear-gradient(var(--grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 32px 32px;
   mask-image: radial-gradient(ellipse at 70% 40%, black 30%, transparent 75%);
-}
-
-/*
- * Mensagens circulando na topologia. Ficam ocultas sem suporte a offset-path (cairiam no canto
- * do desenho) e quando o sistema pede movimento reduzido: a topologia fica estática.
- */
-.topology-pulse {
-  visibility: hidden;
-}
-
-@supports (offset-path: path("M0 0")) {
-  @media (prefers-reduced-motion: no-preference) {
-    .topology-pulse {
-      visibility: visible;
-      offset-rotate: 0deg;
-      animation: topology-travel 3.6s linear infinite;
-    }
-  }
-}
-
-@keyframes topology-travel {
-  from {
-    offset-distance: 0%;
-  }
-  to {
-    offset-distance: 100%;
-  }
 }
 
 .status-dot {

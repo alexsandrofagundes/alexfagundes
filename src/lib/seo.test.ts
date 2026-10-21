@@ -1,15 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Post } from "@/content/posts";
 import { buildRobots, buildSitemap } from "./seo";
-
-const post: Post = {
-  slug: "um-post",
-  title: "Um post",
-  description: "Descrição",
-  publishedAt: "2026-10-14",
-  phase: 0,
-  tags: [],
-};
 
 describe("buildRobots", () => {
   it("bloqueia rastreamento fora da produção", () => {
@@ -22,32 +12,23 @@ describe("buildRobots", () => {
 
   it("libera rastreamento e aponta o sitemap em produção", () => {
     // Act
-    const robots = buildRobots({ url: new URL("https://cleber.dev"), indexable: true });
+    const robots = buildRobots({ url: new URL("https://alexfagundes.example"), indexable: true });
 
     // Assert
     expect(robots.rules).toEqual({ userAgent: "*", allow: "/" });
-    expect(robots.sitemap).toBe("https://cleber.dev/sitemap.xml");
+    expect(robots.sitemap).toBe("https://alexfagundes.example/sitemap.xml");
   });
 });
 
 describe("buildSitemap", () => {
-  it("gera URLs absolutas para rotas fixas e posts", () => {
+  it("gera URLs absolutas apenas para rotas públicas", () => {
     // Act
-    const sitemap = buildSitemap(new URL("https://cleber.dev"), ["/", "/sobre"], [post]);
+    const sitemap = buildSitemap(new URL("https://alexfagundes.example"), ["/", "/sobre"]);
 
     // Assert
     expect(sitemap.map((entry) => entry.url)).toEqual([
-      "https://cleber.dev/",
-      "https://cleber.dev/sobre",
-      "https://cleber.dev/diario/um-post",
+      "https://alexfagundes.example/",
+      "https://alexfagundes.example/sobre",
     ]);
-  });
-
-  it("usa a data de publicação como última modificação do post", () => {
-    // Act
-    const [entry] = buildSitemap(new URL("https://cleber.dev"), [], [post]);
-
-    // Assert
-    expect(entry.lastModified).toEqual(new Date("2026-10-14T00:00:00Z"));
   });
 });

@@ -18,7 +18,7 @@ describe("SkipLink", () => {
 });
 
 describe("SiteFooter", () => {
-  it("aponta para o LinkedIn, o GitHub e o código do site", () => {
+  it("aponta para o LinkedIn e o GitHub", () => {
     // Act
     render(<SiteFooter />);
 
@@ -30,10 +30,6 @@ describe("SiteFooter", () => {
     expect(screen.getByRole("link", { name: /^GitHub/ })).toHaveAttribute(
       "href",
       site.links.github,
-    );
-    expect(screen.getByRole("link", { name: /^Código deste site/ })).toHaveAttribute(
-      "href",
-      site.links.source,
     );
   });
 });

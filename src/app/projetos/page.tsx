@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { ExternalLink } from "@/components/external-link";
 import { PageHeader } from "@/components/page-header";
-import { careflow, careflowPhases } from "@/content/careflow";
+import { portfolioProjects } from "@/content/projects";
 import { pageMetadata } from "@/lib/metadata";
 
 const description =
-  "Projetos construídos em público, com código aberto, decisões registradas e testes automatizados.";
+  "Projetos públicos de Alex Fagundes em inteligência artificial, Python, JavaScript e desenvolvimento web.";
 
 export const metadata: Metadata = pageMetadata({
   title: "Projetos",
@@ -14,39 +14,47 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function ProjetosPage() {
-  const done = careflowPhases.filter((phase) => phase.status === "concluida").length;
-
   return (
-    <div className="max-w-3xl space-y-12">
-      <PageHeader title="Projetos" eyebrow="Trabalho à vista">
+    <div className="max-w-4xl space-y-12">
+      <PageHeader title="Projetos" eyebrow="Código aberto">
         <p>{description}</p>
       </PageHeader>
 
-      <ul className="space-y-6">
-        <li>
-          <article className="border-border bg-surface space-y-4 rounded-xl border p-6">
-            <h2 className="text-2xl font-semibold tracking-tight">
-              <Link href="/projetos/careflow" className="hover:underline">
-                {careflow.name}
-              </Link>
-            </h2>
-            <p className="text-muted leading-relaxed">{careflow.tagline}</p>
-            <div className="space-y-2">
-              <p className="font-mono text-sm">
-                {done} de {careflowPhases.length} fases concluídas
-              </p>
-              <ol aria-hidden="true" className="flex gap-1">
-                {careflowPhases.map((phase) => (
-                  <li
-                    key={phase.number}
-                    className={`h-2 flex-1 rounded-sm ${phase.status === "concluida" ? "bg-accent" : "bg-border"}`}
-                  />
-                ))}
-              </ol>
-            </div>
-          </article>
-        </li>
+      <p
+        role="note"
+        className="border-accent bg-surface rounded-md border-l-4 px-4 py-3 text-sm leading-relaxed"
+      >
+        A experiência em sistemas corporativos faz parte da minha trajetória profissional. Os
+        repositórios abaixo são projetos públicos disponíveis no GitHub.
+      </p>
+
+      <ul className="grid gap-5 sm:grid-cols-2">
+        {portfolioProjects.map((project) => (
+          <li key={project.name}>
+            <article className="border-border bg-surface flex h-full flex-col gap-4 rounded-xl border p-6">
+              <div className="space-y-2">
+                <p className="text-accent font-mono text-xs">{project.language}</p>
+                <h2 className="text-xl font-semibold tracking-tight">{project.name}</h2>
+                <p className="text-muted leading-relaxed">{project.description}</p>
+              </div>
+              <ExternalLink
+                href={project.href}
+                className="text-accent mt-auto font-medium underline underline-offset-4"
+              >
+                Explorar repositório
+              </ExternalLink>
+            </article>
+          </li>
+        ))}
       </ul>
+
+      <p className="text-muted">
+        Veja mais projetos e contribuições no{" "}
+        <ExternalLink href="https://github.com/alexsandrofagundes" className="underline">
+          meu perfil do GitHub
+        </ExternalLink>
+        .
+      </p>
     </div>
   );
 }

@@ -1,7 +1,5 @@
 import type { MetadataRoute } from "next";
 import type { SiteUrl } from "@/config/site-url";
-import type { Post } from "@/content/posts";
-import { parseIsoDate } from "./format-date";
 
 /**
  * Fora da produção (previews, CI, máquina local), o site pede para não ser rastreado:
@@ -18,16 +16,6 @@ export function buildRobots({ url, indexable }: SiteUrl): MetadataRoute.Robots {
   };
 }
 
-export function buildSitemap(
-  base: URL,
-  routes: readonly string[],
-  posts: readonly Post[],
-): MetadataRoute.Sitemap {
-  return [
-    ...routes.map((route) => ({ url: new URL(route, base).href })),
-    ...posts.map((post) => ({
-      url: new URL(`/diario/${post.slug}`, base).href,
-      lastModified: parseIsoDate(post.publishedAt),
-    })),
-  ];
+export function buildSitemap(base: URL, routes: readonly string[]): MetadataRoute.Sitemap {
+  return routes.map((route) => ({ url: new URL(route, base).href }));
 }
